@@ -1,0 +1,985 @@
+openapi: 3.1.0
+info:
+  # Do not change the title, if the title changes, the import paths will be broken
+  title: Api
+  version: 0.1.0
+  description: API specification
+servers:
+  - url: /api
+    description: Base API path
+tags:
+  - name: health
+    description: Health operations
+  - name: journal
+    description: Soul Journal operations
+  - name: profile
+    description: Soul Profile operations
+  - name: mantras
+    description: Mantra Generator operations
+  - name: numerology
+    description: Numeroscope operations
+  - name: soundbath
+    description: Sound Bath session operations
+  - name: relationship-mirror
+    description: Relationship Mirror operations
+  - name: gratitude
+    description: Gratitude Alchemy operations
+  - name: dreams
+    description: Dream Analyzer operations
+  - name: archetype
+    description: Archetype Discovery Quiz operations
+  - name: soul-contract
+    description: Soul Contract Generator operations
+paths:
+  /healthz:
+    get:
+      operationId: healthCheck
+      tags: [health]
+      summary: Health check
+      description: Returns server health status
+      responses:
+        "200":
+          description: Healthy
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/HealthStatus"
+
+  /journal:
+    get:
+      operationId: listJournalEntries
+      tags: [journal]
+      summary: List journal entries
+      responses:
+        "200":
+          description: List of journal entries
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/JournalEntry"
+    post:
+      operationId: createJournalEntry
+      tags: [journal]
+      summary: Create a journal entry
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateJournalEntryInput"
+      responses:
+        "201":
+          description: Created journal entry
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/JournalEntry"
+
+  /journal/{id}:
+    delete:
+      operationId: deleteJournalEntry
+      tags: [journal]
+      summary: Delete a journal entry
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "204":
+          description: Deleted successfully
+        "404":
+          description: Not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
+  /profile:
+    get:
+      operationId: getProfile
+      tags: [profile]
+      summary: Get soul profile
+      responses:
+        "200":
+          description: Soul profile
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Profile"
+    put:
+      operationId: saveProfile
+      tags: [profile]
+      summary: Save soul profile
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/SaveProfileInput"
+      responses:
+        "200":
+          description: Updated profile
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Profile"
+
+  /mantras:
+    get:
+      operationId: listMantras
+      tags: [mantras]
+      summary: List saved mantras
+      responses:
+        "200":
+          description: List of mantras
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Mantra"
+    post:
+      operationId: generateMantras
+      tags: [mantras]
+      summary: Generate mantras from an emotional state via AI, and persist them
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/GenerateMantraInput"
+      responses:
+        "201":
+          description: Generated mantra set
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Mantra"
+
+  /mantras/{id}/favorite:
+    put:
+      operationId: setMantraFavorite
+      tags: [mantras]
+      summary: Toggle favorite state on a mantra
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/SetMantraFavoriteInput"
+      responses:
+        "200":
+          description: Updated mantra
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Mantra"
+
+  /mantras/{id}:
+    delete:
+      operationId: deleteMantra
+      tags: [mantras]
+      summary: Delete a mantra
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "204":
+          description: Deleted successfully
+
+  /numerology:
+    get:
+      operationId: listNumerologyReports
+      tags: [numerology]
+      summary: List saved numerology reports
+      responses:
+        "200":
+          description: List of numerology reports
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/NumerologyReport"
+    post:
+      operationId: createNumerologyReport
+      tags: [numerology]
+      summary: Calculate numerology numbers and generate an AI narrative synthesis
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateNumerologyReportInput"
+      responses:
+        "201":
+          description: Created numerology report
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/NumerologyReport"
+
+  /soundbath:
+    get:
+      operationId: listSoundBathSessions
+      tags: [soundbath]
+      summary: List saved sound bath sessions
+      responses:
+        "200":
+          description: List of sound bath sessions
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/SoundBathSession"
+    post:
+      operationId: createSoundBathSession
+      tags: [soundbath]
+      summary: Save a completed sound bath session
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateSoundBathSessionInput"
+      responses:
+        "201":
+          description: Created sound bath session
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SoundBathSession"
+
+  /relationship-mirror/profiles:
+    get:
+      operationId: listRelationshipProfiles
+      tags: [relationship-mirror]
+      summary: List relationship profiles
+      responses:
+        "200":
+          description: List of profiles
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/RelationshipProfile"
+    post:
+      operationId: createRelationshipProfile
+      tags: [relationship-mirror]
+      summary: Create a relationship profile
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateRelationshipProfileInput"
+      responses:
+        "201":
+          description: Created profile
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/RelationshipProfile"
+
+  /relationship-mirror/profiles/{id}/quiz:
+    put:
+      operationId: saveAttachmentQuiz
+      tags: [relationship-mirror]
+      summary: Save attachment style quiz answers for a profile and compute the resulting style
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/SaveAttachmentQuizInput"
+      responses:
+        "200":
+          description: Updated profile
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/RelationshipProfile"
+
+  /relationship-mirror/analyses:
+    get:
+      operationId: listRelationshipAnalyses
+      tags: [relationship-mirror]
+      summary: List past relationship analyses
+      responses:
+        "200":
+          description: List of analyses
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/RelationshipAnalysis"
+    post:
+      operationId: createRelationshipAnalysis
+      tags: [relationship-mirror]
+      summary: Generate a synastry + AI relationship dynamics analysis for two profiles
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateRelationshipAnalysisInput"
+      responses:
+        "201":
+          description: Created analysis
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/RelationshipAnalysis"
+
+  /gratitude:
+    get:
+      operationId: listGratitudeEntries
+      tags: [gratitude]
+      summary: List gratitude entries
+      responses:
+        "200":
+          description: List of gratitude entries
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/GratitudeEntry"
+    post:
+      operationId: createGratitudeEntry
+      tags: [gratitude]
+      summary: Create a gratitude entry (daily, pain_to_gold, or letter mode) with AI-generated reflection
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateGratitudeEntryInput"
+      responses:
+        "201":
+          description: Created gratitude entry
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GratitudeEntry"
+
+  /dreams:
+    get:
+      operationId: listDreams
+      tags: [dreams]
+      summary: List saved dreams
+      responses:
+        "200":
+          description: List of dreams
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Dream"
+    post:
+      operationId: createDream
+      tags: [dreams]
+      summary: Submit a dream for Jungian AI interpretation
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateDreamInput"
+      responses:
+        "201":
+          description: Created dream with interpretation
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Dream"
+
+  /dreams/{id}:
+    delete:
+      operationId: deleteDream
+      tags: [dreams]
+      summary: Delete a dream
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "204":
+          description: Deleted successfully
+
+  /archetype-quiz:
+    get:
+      operationId: listArchetypeResults
+      tags: [archetype]
+      summary: List past archetype quiz results
+      responses:
+        "200":
+          description: List of results
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/ArchetypeResult"
+    post:
+      operationId: createArchetypeResult
+      tags: [archetype]
+      summary: Score the 20-question archetype quiz and generate an AI profile of the top 3 archetypes
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateArchetypeResultInput"
+      responses:
+        "201":
+          description: Created result
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ArchetypeResult"
+
+  /soul-contract:
+    get:
+      operationId: listSoulContracts
+      tags: [soul-contract]
+      summary: List past soul contracts
+      responses:
+        "200":
+          description: List of soul contracts
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/SoulContract"
+    post:
+      operationId: createSoulContract
+      tags: [soul-contract]
+      summary: Generate a poetic Soul Contract from reflection question answers
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateSoulContractInput"
+      responses:
+        "201":
+          description: Created soul contract
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SoulContract"
+
+components:
+  schemas:
+    HealthStatus:
+      type: object
+      properties:
+        status:
+          type: string
+      required:
+        - status
+
+    JournalEntry:
+      type: object
+      properties:
+        id:
+          type: integer
+        entryType:
+          type: string
+        title:
+          type: string
+          nullable: true
+        content:
+          type: string
+        guideId:
+          type: string
+          nullable: true
+        sessionId:
+          type: integer
+          nullable: true
+        emotionalWeather:
+          type: string
+          nullable: true
+        createdAt:
+          type: string
+          nullable: true
+        updatedAt:
+          type: string
+          nullable: true
+      required:
+        - id
+        - entryType
+        - content
+
+    CreateJournalEntryInput:
+      type: object
+      properties:
+        entryType:
+          type: string
+        title:
+          type: string
+          nullable: true
+        content:
+          type: string
+        guideId:
+          type: string
+          nullable: true
+        sessionId:
+          type: integer
+          nullable: true
+        emotionalWeather:
+          type: string
+          nullable: true
+      required:
+        - content
+
+    Profile:
+      type: object
+      properties:
+        id:
+          type: integer
+        birthDate:
+          type: string
+          nullable: true
+        birthTime:
+          type: string
+          nullable: true
+        birthPlace:
+          type: string
+          nullable: true
+        sunSign:
+          type: string
+          nullable: true
+        soulSeason:
+          type: string
+          nullable: true
+        burningQuestion:
+          type: string
+          nullable: true
+        createdAt:
+          type: string
+          nullable: true
+        updatedAt:
+          type: string
+          nullable: true
+      required:
+        - id
+
+    SaveProfileInput:
+      type: object
+      properties:
+        birthDate:
+          type: string
+          nullable: true
+        birthTime:
+          type: string
+          nullable: true
+        birthPlace:
+          type: string
+          nullable: true
+        sunSign:
+          type: string
+          nullable: true
+        soulSeason:
+          type: string
+          nullable: true
+        burningQuestion:
+          type: string
+          nullable: true
+
+    ErrorResponse:
+      type: object
+      properties:
+        error:
+          type: string
+      required:
+        - error
+
+    Mantra:
+      type: object
+      properties:
+        id:
+          type: integer
+        inputText:
+          type: string
+        shortMantra:
+          type: string
+        mediumMantra:
+          type: string
+        longMantra:
+          type: string
+        explanation:
+          type: string
+        isFavorite:
+          type: boolean
+        createdAt:
+          type: string
+          nullable: true
+      required:
+        - id
+        - inputText
+        - shortMantra
+        - mediumMantra
+        - longMantra
+        - explanation
+        - isFavorite
+
+    SetMantraFavoriteInput:
+      type: object
+      properties:
+        isFavorite:
+          type: boolean
+      required:
+        - isFavorite
+
+    GenerateMantraInput:
+      type: object
+      properties:
+        inputText:
+          type: string
+      required:
+        - inputText
+
+    NumerologyReport:
+      type: object
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+        birthDate:
+          type: string
+        lifePathNumber:
+          type: integer
+        destinyNumber:
+          type: integer
+        soulUrgeNumber:
+          type: integer
+        personalityNumber:
+          type: integer
+        personalYearNumber:
+          type: integer
+        narrative:
+          type: string
+        createdAt:
+          type: string
+          nullable: true
+      required:
+        - id
+        - name
+        - birthDate
+        - lifePathNumber
+        - destinyNumber
+        - soulUrgeNumber
+        - personalityNumber
+        - personalYearNumber
+        - narrative
+
+    CreateNumerologyReportInput:
+      type: object
+      properties:
+        name:
+          type: string
+        birthDate:
+          type: string
+      required:
+        - name
+        - birthDate
+
+    SoundBathSession:
+      type: object
+      properties:
+        id:
+          type: integer
+        frequency:
+          type: integer
+        durationMinutes:
+          type: integer
+        natureSound:
+          type: string
+          nullable: true
+        feltNote:
+          type: string
+          nullable: true
+        createdAt:
+          type: string
+          nullable: true
+      required:
+        - id
+        - frequency
+        - durationMinutes
+
+    CreateSoundBathSessionInput:
+      type: object
+      properties:
+        frequency:
+          type: integer
+        durationMinutes:
+          type: integer
+        natureSound:
+          type: string
+          nullable: true
+        feltNote:
+          type: string
+          nullable: true
+      required:
+        - frequency
+        - durationMinutes
+
+    RelationshipProfile:
+      type: object
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+        birthDate:
+          type: string
+        relationshipType:
+          type: string
+        attachmentAnswers:
+          type: string
+          nullable: true
+        attachmentStyle:
+          type: string
+          nullable: true
+        createdAt:
+          type: string
+          nullable: true
+      required:
+        - id
+        - name
+        - birthDate
+        - relationshipType
+
+    CreateRelationshipProfileInput:
+      type: object
+      properties:
+        name:
+          type: string
+        birthDate:
+          type: string
+        relationshipType:
+          type: string
+      required:
+        - name
+        - birthDate
+        - relationshipType
+
+    SaveAttachmentQuizInput:
+      type: object
+      properties:
+        answers:
+          type: array
+          items:
+            type: integer
+      required:
+        - answers
+
+    RelationshipAnalysis:
+      type: object
+      properties:
+        id:
+          type: integer
+        profileAId:
+          type: integer
+        profileBId:
+          type: integer
+        synastryNotes:
+          type: string
+        analysis:
+          type: string
+        createdAt:
+          type: string
+          nullable: true
+      required:
+        - id
+        - profileAId
+        - profileBId
+        - synastryNotes
+        - analysis
+
+    CreateRelationshipAnalysisInput:
+      type: object
+      properties:
+        profileAId:
+          type: integer
+        profileBId:
+          type: integer
+      required:
+        - profileAId
+        - profileBId
+
+    GratitudeEntry:
+      type: object
+      properties:
+        id:
+          type: integer
+        mode:
+          type: string
+        content:
+          type: string
+        aiResponse:
+          type: string
+          nullable: true
+        createdAt:
+          type: string
+          nullable: true
+      required:
+        - id
+        - mode
+        - content
+
+    CreateGratitudeEntryInput:
+      type: object
+      properties:
+        mode:
+          type: string
+        content:
+          type: string
+      required:
+        - mode
+        - content
+
+    Dream:
+      type: object
+      properties:
+        id:
+          type: integer
+        dreamText:
+          type: string
+        emotions:
+          type: string
+          nullable: true
+        lifeContext:
+          type: string
+          nullable: true
+        dreamTag:
+          type: string
+          nullable: true
+        interpretation:
+          type: string
+        createdAt:
+          type: string
+          nullable: true
+      required:
+        - id
+        - dreamText
+        - interpretation
+
+    CreateDreamInput:
+      type: object
+      properties:
+        dreamText:
+          type: string
+        emotions:
+          type: string
+          nullable: true
+        lifeContext:
+          type: string
+          nullable: true
+        dreamTag:
+          type: string
+          nullable: true
+      required:
+        - dreamText
+
+    ArchetypeResult:
+      type: object
+      properties:
+        id:
+          type: integer
+        scores:
+          type: string
+        topArchetypes:
+          type: string
+        profile:
+          type: string
+        createdAt:
+          type: string
+          nullable: true
+      required:
+        - id
+        - scores
+        - topArchetypes
+        - profile
+
+    CreateArchetypeResultInput:
+      type: object
+      properties:
+        answers:
+          type: array
+          items:
+            type: string
+      required:
+        - answers
+
+    SoulContract:
+      type: object
+      properties:
+        id:
+          type: integer
+        answers:
+          type: string
+        primaryLesson:
+          type: string
+        coreGift:
+          type: string
+        recurringChallenge:
+          type: string
+        missionStatement:
+          type: string
+        createdAt:
+          type: string
+          nullable: true
+      required:
+        - id
+        - answers
+        - primaryLesson
+        - coreGift
+        - recurringChallenge
+        - missionStatement
+
+    CreateSoulContractInput:
+      type: object
+      properties:
+        recurringPatterns:
+          type: string
+        deepestDesires:
+          type: string
+        greatestFears:
+          type: string
+        meantToDo:
+          type: string
+      required:
+        - recurringPatterns
+        - deepestDesires
+        - greatestFears
+        - meantToDo

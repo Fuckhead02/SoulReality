@@ -1,0 +1,27 @@
+kind = "web"
+previewPath = "/"
+title = "SoulMirror AI"
+version = "1.0.0"
+id = "artifacts/soulmirror"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 21552
+
+[services.development]
+run = "pnpm --filter @workspace/soulmirror run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/soulmirror", "run", "build" ]
+serve = "static"
+publicDir = "artifacts/soulmirror/dist/public"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "21552"
+BASE_PATH = "/"

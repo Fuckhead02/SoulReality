@@ -1,0 +1,42 @@
+import { Router, type IRouter } from "express";
+import healthRouter from "./health";
+import sessionsRouter from "./soulmirror/sessions";
+import guidesRouter from "./soulmirror/guides";
+import journalRouter from "./soulmirror/journal";
+import profileRouter from "./soulmirror/profile";
+import synchronicityRouter from "./soulmirror/synchronicity";
+import shadowBestiaryRouter from "./soulmirror/shadow-bestiary";
+import griefGardenRouter from "./soulmirror/grief-garden";
+import oracleRouter from "./soulmirror/oracle";
+import astrologyRouter from "./soulmirror/astrology";
+import mantrasRouter from "./soulmirror/mantras";
+import numerologyRouter from "./soulmirror/numerology";
+import soundbathRouter from "./soulmirror/soundbath";
+import relationshipMirrorRouter from "./soulmirror/relationship-mirror";
+import gratitudeRouter from "./soulmirror/gratitude";
+import dreamsRouter from "./soulmirror/dreams";
+import archetypeRouter from "./soulmirror/archetype";
+import soulContractRouter from "./soulmirror/soul-contract";
+
+const router: IRouter = Router();
+
+router.use(healthRouter);
+router.use(sessionsRouter);
+router.use(guidesRouter);
+router.use(journalRouter);
+router.use(profileRouter);
+router.use(synchronicityRouter);
+router.use(shadowBestiaryRouter);
+router.use(griefGardenRouter);
+router.use(oracleRouter);
+router.use(astrologyRouter);
+router.use(mantrasRouter);
+router.use(numerologyRouter);
+router.use(soundbathRouter);
+router.use(relationshipMirrorRouter);
+router.use(gratitudeRouter);
+router.use(dreamsRouter);
+router.use(archetypeRouter);
+router.use(soulContractRouter);
+
+export default router;
